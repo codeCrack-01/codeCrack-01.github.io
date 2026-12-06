@@ -2,7 +2,7 @@ import { onMount, onCleanup } from "solid-js";
 
 // Lightweight CSS-only VHS pass. A tracking band sweeps down at a random
 // interval (2s–5s), riding over faint scanlines. No canvas, no WebGL.
-const SWEEP_MS = 1200;
+const SWEEP_MS = 1500;
 const MIN_GAP = 2000;
 const MAX_GAP = 5000;
 

@@ -21,6 +21,35 @@ a:hover { text-decoration-thickness: 2px; }
 a:active, button:active { opacity: 0.75; }
 h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 4vw + 1rem, 4.5rem) !important; font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; }
 
+/* Soft light bloom on type — a tight edge plus a wide, low halo */
+h1, h2, h3 {
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 16px rgba(255, 255, 255, 0.12),
+    0 0 44px rgba(120, 255, 130, 0.10);
+}
+h1 {
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.34),
+    0 0 22px rgba(255, 255, 255, 0.16),
+    0 0 72px rgba(85, 255, 92, 0.22);
+}
+p.lead {
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.10);
+}
+/* on the bright accent bands the light is inverted: a lit top edge, soft drop */
+.section-accent h1,
+.section-accent h2,
+.section-accent h3 {
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 rgba(0, 0, 0, 0.20),
+    0 0 28px rgba(10, 13, 20, 0.18);
+}
+.section-accent p {
+  text-shadow: 0 0 20px rgba(10, 13, 20, 0.12);
+}
+
 /* Nexus-style drifting bokeh orbs */
 @keyframes nexus-drift-a {
   0%, 100% { transform: translate(0, 0) scale(1); }
@@ -68,7 +97,7 @@ td { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--
 .vhs-scanlines {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
+  opacity: 0.32;
   background: repeating-linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.16) 0px,
@@ -78,27 +107,27 @@ td { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--
   );
 }
 
-/* the tracking line: soft bright core, cyan/magenta fringe, walking wobble */
+/* the tracking line: a faint, wide wash — barely-there texture, not a flash */
 .vhs-band {
   position: absolute;
   top: 0;
   left: -8%;
   width: 116%;
-  height: 170px;
+  height: 240px;
   opacity: 0;
   will-change: transform;
   background:
     linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.02) 26%,
-      rgba(255, 255, 255, 0.09) 44%,
-      rgba(255, 255, 255, 0.65) 50%,
-      rgba(255, 255, 255, 0.09) 56%,
-      rgba(255, 255, 255, 0.02) 74%,
+      rgba(255, 255, 255, 0.01) 26%,
+      rgba(255, 255, 255, 0.03) 44%,
+      rgba(255, 255, 255, 0.13) 50%,
+      rgba(255, 255, 255, 0.03) 56%,
+      rgba(255, 255, 255, 0.01) 74%,
       rgba(255, 255, 255, 0) 100%
     );
-  filter: blur(0.6px);
+  filter: blur(3px);
 }
 
 .vhs-band::before,
@@ -110,27 +139,27 @@ td { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--
 }
 
 .vhs-band::before {
-  transform: translate(1px, -3px);
+  transform: translate(1px, -4px);
   background: linear-gradient(
     to bottom,
     transparent 41%,
-    rgba(0, 240, 255, 0.28) 50%,
+    rgba(0, 240, 255, 0.07) 50%,
     transparent 59%
   );
 }
 
 .vhs-band::after {
-  transform: translate(-1px, 3px);
+  transform: translate(-1px, 4px);
   background: linear-gradient(
     to bottom,
     transparent 41%,
-    rgba(255, 0, 90, 0.28) 50%,
+    rgba(255, 0, 90, 0.07) 50%,
     transparent 59%
   );
 }
 
 .vhs-band.is-active {
-  animation: vhs-sweep 1200ms cubic-bezier(0.33, 0.02, 0.57, 1) forwards;
+  animation: vhs-sweep 1500ms cubic-bezier(0.33, 0.02, 0.57, 1) forwards;
 }
 
 @keyframes vhs-sweep {

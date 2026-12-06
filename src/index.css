@@ -53,3 +53,120 @@ thead th { border-bottom: var(--rule-bar) solid var(--color-rule-2); font: 500 v
 td { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-sm); }
 .index-row { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
 .index-row:first-child { border-top: none; }
+
+/* ---------- VHS pass (dials at 20%) ---------- */
+.vhs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.2; /* global intensity */
+  mix-blend-mode: screen;
+}
+
+.vhs-scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* the tracking line: soft bright core, cyan/magenta fringe, walking wobble */
+.vhs-band {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 170px;
+  opacity: 0;
+  will-change: transform;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.02) 26%,
+      rgba(255, 255, 255, 0.09) 44%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0.09) 56%,
+      rgba(255, 255, 255, 0.02) 74%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  filter: blur(0.6px);
+}
+
+.vhs-band::before,
+.vhs-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+
+.vhs-band::before {
+  transform: translate(1px, -3px);
+  background: linear-gradient(
+    to bottom,
+    transparent 41%,
+    rgba(0, 240, 255, 0.28) 50%,
+    transparent 59%
+  );
+}
+
+.vhs-band::after {
+  transform: translate(-1px, 3px);
+  background: linear-gradient(
+    to bottom,
+    transparent 41%,
+    rgba(255, 0, 90, 0.28) 50%,
+    transparent 59%
+  );
+}
+
+.vhs-band.is-active {
+  animation: vhs-sweep 1200ms cubic-bezier(0.33, 0.02, 0.57, 1) forwards;
+}
+
+@keyframes vhs-sweep {
+  0% {
+    transform: translate3d(0, -24vh, 0) skewX(0deg);
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  15% {
+    transform: translate3d(var(--vhs-drift, 0%), 9vh, 0) skewX(-1.4deg);
+  }
+  30% {
+    transform: translate3d(calc(var(--vhs-drift, 0%) * -1), 24vh, 0) skewX(1.1deg);
+  }
+  47% {
+    transform: translate3d(var(--vhs-drift, 0%), 45vh, 0) skewX(-0.7deg);
+  }
+  64% {
+    transform: translate3d(calc(var(--vhs-drift, 0%) * -1), 66vh, 0) skewX(0.9deg);
+  }
+  81% {
+    transform: translate3d(var(--vhs-drift, 0%), 87vh, 0) skewX(-0.4deg);
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 122vh, 0) skewX(0deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhs-overlay {
+    display: none;
+  }
+}

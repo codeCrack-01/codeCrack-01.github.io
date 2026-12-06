@@ -5,6 +5,7 @@ import Research from "./components/Research";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Footer from "./components/Footer";
+import VhsOverlay from "./components/VhsOverlay";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         style="background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(85,255,92,0.08), transparent 70%);"
       />
       <Navbar />
+      <VhsOverlay />
       <main class="relative z-10">
         <Hero />
         <Work />

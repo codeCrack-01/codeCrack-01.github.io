@@ -73,6 +73,7 @@ a:hover { text-decoration-thickness: 3px; }
 .research { background: var(--denim-pale); }
 .research-list { display: grid; grid-template-columns: 1.65fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; }
 .research-list article:first-child { order: 1; }
+.research-list h3 { text-wrap: wrap; } /* balancing split "Cross-Platform" at the hyphen */
 .research-list p { margin-top: 0.75rem; max-width: 36em; }
 
 /* Experience, skills, school */
@@ -80,6 +81,8 @@ a:hover { text-decoration-thickness: 3px; }
 #skills { padding-top: 0; }
 .split h2 { font-size: 2rem; }
 .entry + .entry { margin-top: 2.5rem; }
+.has-logo { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; align-items: start; }
+.entry-logo { width: 5rem; height: 5rem; border-radius: 22%; }
 .entry h3 span { font-weight: 500; }
 .entry p { max-width: 36em; }
 .entry .quiet { margin-bottom: 0.5rem; }
@@ -109,6 +112,8 @@ footer .email { display: inline-block; margin-block: 0.75rem 1.25rem; font-size:
 @media (max-width: 36rem) {
   .small-projects, .skills { grid-template-columns: 1fr; }
   .hero nav { gap: 0.25rem 1.1rem; }
+  .has-logo { grid-template-columns: 3.5rem 1fr; gap: 1rem; }
+  .entry-logo { width: 3.5rem; height: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

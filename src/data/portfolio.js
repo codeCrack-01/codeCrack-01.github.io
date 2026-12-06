@@ -113,10 +113,10 @@ export const research = [
     desc: "I'm working with Dr. Bangash on an upcoming paper. I'll link it here when it's out.",
   },
   {
-    title: "Predicting how fast a model will run",
+    title: "A Large-Scale Empirical Analysis of Cross-Platform Assessment for Deep Learning Models",
     supervisor: "Ahmed Wali",
-    period: "2025 to now",
-    desc: "Can you run a model once on your laptop and predict its speed on a phone, a Jetson Nano or a supercomputer? I built the benchmarking pipeline behind that question. It runs 39 models across ONNX, PyTorch and TensorFlow Lite, each one isolated so a crash doesn't take down the whole run.",
+    period: "2025 to 2026",
+    desc: "Can you run a model once on your laptop and predict its speed on a phone, a Jetson Nano or a supercomputer? That was the question. I built the benchmarking pipeline, which ran 39 models across ONNX, PyTorch and TensorFlow Lite, each one isolated so a crash didn't take down the whole run. We finished in February 2026.",
   },
 ];
 
@@ -239,13 +239,15 @@ export const researchInterests = [
 export const activities = [
   {
     role: "Assistant director, Tech & Innovation",
-    platform: "LRS",
+    platform: "LRS at LUMS",
+    logo: "/logos/lrs.webp",
     period: "2025 to now",
     desc: "I help run the tech side and build the members' portal.",
   },
   {
     role: "HackX member",
-    platform: "SPADES",
+    platform: "SPADES at LUMS",
+    logo: "/logos/spades.svg",
     period: "2025 to now",
     desc: "Hackathons and quick prototypes with a small team.",
   },
@@ -270,7 +272,7 @@ export const faq = [
   {
     question: "What is Zain's education and academic standing?",
     answer:
-      "A second-year BS Computer Science student at LUMS (2025–2029) with a 3.81/4.0 CGPA, currently contributing to ML inference benchmarking research and working under Dr. Abdul Ali Bangash.",
+      "A second-year BS Computer Science student at LUMS (2025–2029) with a 3.81/4.0 CGPA, currently doing research under Dr. Abdul Ali Bangash. Earlier research with Ahmed Wali, A Large-Scale Empirical Analysis of Cross-Platform Assessment for Deep Learning Models, was completed in February 2026.",
   },
   {
     question: "Has Zain earned any recognitions or awards?",

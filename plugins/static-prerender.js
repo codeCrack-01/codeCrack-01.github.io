@@ -33,16 +33,15 @@ export function staticPrerender() {
           .join("\n");
 
         const staticHtml = `<div style="visibility:hidden;position:absolute;overflow:hidden;clip:rect(0,0,0,0);height:1px;width:1px">
-  <nav><span>ZAIN_KHAN</span><div>Projects Research Stack GitHub</div></nav>
+  <nav>Work Research Experience Contact</nav>
   <main>
     <section>
-      <div>BACKEND ENGINEER & CS UNDERGRAD</div>
       <h1>${esc(name)}</h1>
       <h2>${esc(tagline)}</h2>
       <p>${esc(blurb)}</p>
     </section>
-    <section id="projects">
-      <h2>Selected Work (${projects.length} projects)</h2>
+    <section id="work">
+      <h2>Things I've built</h2>
       ${projectCards}
     </section>
   </main>
@@ -103,7 +102,7 @@ function extractProjects(src) {
   const projects = [];
   const start = src.indexOf("export const projects = [");
   if (start === -1) return [];
-  const body = src.slice(start);
+  const body = src.slice(start, src.indexOf("\n];", start) + 3);
   const projectRe = /\{\s*\n\s*title:\s*"((?:[^"\\]|\\.)*)"/g;
   const subtitleRe = /subtitle:\s*"((?:[^"\\]|\\.)*)"/;
   const descRe = /desc:\s*"((?:[^"\\]|\\.)*)"/;

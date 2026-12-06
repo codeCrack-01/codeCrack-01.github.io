@@ -8,170 +8,141 @@ export const personal = {
   university: "LUMS",
   degree: "BS Computer Science",
   batch: "2025 – 2029",
-  taglines: ["Backend systems", "Distributed systems", "ML infrastructure"],
+  taglines: ["Backend engineer and CS student"],
   blurb:
-    "CS sophomore at LUMS. I work on backend systems and ML infrastructure, and I am currently doing research under Dr. Abdul Ali Bangash. I also help run the tech side of LRS and build the LRS community portal.",
+    "I'm a second-year computer science student at LUMS in Lahore. Mostly I write backends. Right now that means Vergate, a scanner that checks whether a website is ready to launch, and research with Dr. Abdul Ali Bangash.",
 };
 
+// `size` decides where a project sits in the Work section:
+// "lead" (big screenshot), "main" (described in full), or "small" (short list).
 export const projects = [
   {
     title: "Vergate",
-    subtitle: "All-in-One Security, Performance & SEO Platform",
-    featured: true,
-    tags: ["Security Scanning", "MCP", "SEO / AEO", "Performance", "Uptime Monitoring"],
-    desc: "Vergate is an all-in-one developer and SaaS platform providing security scanning, performance analysis, SEO/AEO optimization, accessibility audits, and uptime monitoring. Passive security scans complete in under 5 seconds, and a built-in MCP integration exposes 17 tools to AI coding assistants — all in one dashboard.",
-    status: "LIVE",
+    subtitle: "Checks whether a website is ready to launch",
+    size: "lead",
+    shot: "/shots/vergate.webp",
+    tags: ["Security scanning", "MCP", "REST API", "CLI"],
+    desc: "Paste in a URL and Vergate checks its security, performance, SEO and accessibility, then tells you how to fix what it finds. The passive security scan takes under five seconds. There are 17 MCP tools too, so a coding agent can run the checks itself.",
+    aside: "When we pointed it at vergate.dev, it found eight security issues on our own site. We fixed them all and published the report.",
     url: "https://vergate.dev/?utm_source=portfolio&utm_medium=website&utm_campaign=launch&utm_content=personal-portfolio",
-    logo: "/vergate-logo.svg",
-    highlights: [
-      { label: "Passive security scan speed", value: "<5s" },
-      { label: "MCP tools for AI agents", value: "17" },
-      { label: "Platform integrations", value: "10+" },
-      { label: "Email deliverability checks", value: "9" },
-    ],
-  },
-  {
-    title: "LRS Portal",
-    subtitle: "Community platform for LRS",
-    tags: ["Full-Stack", "Community"],
-    desc: "Building the community platform for LRS's Tech & Innovation department — a dashboard and tools for the LRS community. Live for members.",
-    status: "LIVE",
-    url: "https://portal.lrslums.com",
   },
   {
     title: "NockIt",
-    subtitle: "Open-Source MCP Server for Push Notifications",
-    tags: ["TypeScript", "FastMCP", "MCP", "JSON-RPC", "CLI"],
-    desc: "Open-source MCP server giving AI coding agents real-time push notifications to a developer's phone via ntfy.sh. Zero-dependency TypeScript/FastMCP package over stdio JSON-RPC, plus a zero-config CLI (npx nockit setup).",
-    status: "MCP",
+    subtitle: "Phone notifications from your coding agent",
+    size: "main",
+    shot: "/shots/nockit.webp",
+    tags: ["TypeScript", "FastMCP", "ntfy"],
+    desc: "Your coding agent pings your phone when it finishes, breaks, or needs an answer, so you can leave the desk. It's an open-source MCP server that sends through ntfy.sh, with a small CLI to set it up.",
     url: "https://nockit.uk",
     github: "https://github.com/codeCrack-01/NockIt",
-    logo: "/nockit.svg",
-  },
-  {
-    title: "Overleaf MCP",
-    subtitle: "MCP Server for LaTeX Paper Management",
-    tags: ["FastAPI", "Python", "MCP", "LaTeX", "Git"],
-    desc: "Built an MCP (Model Context Protocol) server that enables LLM agents like Claude Code to read and update Overleaf LaTeX papers via git. Exposes tools for reading/writing paper content and bibliographies with automatic LaTeX compilation, git commit, and push workflows.",
-    status: "API",
-    github: "https://github.com/codeCrack-01/overleaf_mcp",
-  },
-  {
-    title: "JottedNotes",
-    subtitle: "Note-Taking Application",
-    tags: ["Ruby on Rails", "IndexedDB", "PWA"],
-    desc: "Developed and deployed a fully static, client-side offline note-taking application. Implemented local data persistence entirely browser-side using IndexedDB, inspired by Excalidraw's local-first architecture. Packaged as an installable PWA and deployed via GitHub Pages.",
-    status: "LIVE",
-    url: "https://codecrack-01.github.io/JottedNotes/",
-    github: "https://github.com/codeCrack-01/JottedNotes",
-    logo: "/jottednotes.svg",
-  },
-  {
-    title: "MakeItDone",
-    subtitle: "Stateless Image Processing Suite",
-    tags: ["FastAPI", "Docker", "React", "TypeScript"],
-    desc: "Built a stateless REST API containerized with Docker to handle heavy image compression workflows and multi-format processing (JPEG/PNG). Designed low-latency REST endpoints for file transformations. Shipped a polished production frontend built with React and TypeScript.",
-    status: "LIVE",
-    url: "https://makeitdone-frontend.onrender.com/",
-    github: "https://github.com/codeCrack-01/makeitdone",
-    logo: "/makeitdone.svg",
-  },
-  {
-    title: "Formulator",
-    subtitle: "Mobile Calculation Engine",
-    tags: ["Kotlin", "Android Studio"],
-    desc: "Solo-building a mobile application automating complex unit conversions, currency exchanges, and dimensional analysis nuances. Engineered and open-sourced the core v1.0 calculation engine. Actively scaling live currency-exchange synchronization APIs.",
-    status: "IN PROGRESS",
-    url: "https://github.com/codeCrack-01/formulator_app",
-  },
-  {
-    title: "TestFast",
-    subtitle: "AI-Powered Test Suite Generator for FastAPI",
-    tags: ["Rust", "CLI", "FastAPI", "AI"],
-    desc: "A CLI tool written in Rust that automatically generates comprehensive test suites for FastAPI projects using LLMs. Supports Anthropic, Gemini, Groq, and OpenAI APIs to analyze your API routes, models, and dependencies — producing pytest-compatible tests with minimal configuration.",
-    status: "API",
-    github: "https://github.com/codeCrack-01/testfast",
-  },
-  {
-    title: "AI-Powered Email Analyzer",
-    subtitle: "Softec AI Hackathon",
-    tags: ["Streamlit", "LangChain", "Python"],
-    desc: "Co-designed and developed an intelligent scoring and parsing engine for an automated email organization theme at the Softec AI Hackathon at FAST. Deployed to the Streamlit Community Hub.",
-    status: "HACKATHON",
-    url: "https://softecaihack-3e2pwy7vc4g7k94ehjghsq.streamlit.app/",
   },
   {
     title: "raqm-core",
-    subtitle: "Unified Python SDK for Pakistani Payment Gateways",
-    tags: ["Python", "httpx", "Pydantic", "Async"],
-    desc: "One async, type-safe interface across multiple processors — EasyPaisa, JazzCash, HBL, ABL, UBL, and more. Published on PyPI with full EasyPaisa support, mock-friendly testing infrastructure, and minimal dependencies.",
-    status: "PRE-ALPHA",
+    subtitle: "One Python SDK for Pakistani payment gateways",
+    size: "main",
+    tags: ["Python", "httpx", "Pydantic"],
+    desc: "Every payment gateway in Pakistan has its own API. This puts one typed, async Python interface in front of them. EasyPaisa works today; JazzCash and the banks are next. It's on PyPI and still pre-alpha.",
     url: "https://pypi.org/project/raqm-core/",
     github: "https://github.com/codeCrack-01/raqm-core",
+  },
+  {
+    title: "Overleaf MCP",
+    subtitle: "Lets an AI agent edit Overleaf papers",
+    size: "main",
+    tags: ["Python", "FastAPI", "Git"],
+    desc: "Lets Claude Code and other agents read and edit an Overleaf paper through git. It handles the bibliography, compiles the LaTeX, then commits and pushes.",
+    github: "https://github.com/codeCrack-01/overleaf_mcp",
+  },
+  {
+    title: "LRS Portal",
+    subtitle: "Community portal for LRS",
+    size: "small",
+    tags: ["Full-stack"],
+    desc: "The members' dashboard and tools for LRS, where I help run tech.",
+    url: "https://portal.lrslums.com",
+  },
+  {
+    title: "TestFast",
+    subtitle: "Test generator for FastAPI",
+    size: "small",
+    tags: ["Rust", "CLI"],
+    desc: "A Rust CLI that reads a FastAPI project and has an LLM write its pytest suite.",
+    github: "https://github.com/codeCrack-01/testfast",
+  },
+  {
+    title: "JottedNotes",
+    subtitle: "Offline notes in the browser",
+    size: "small",
+    tags: ["Ruby on Rails", "IndexedDB", "PWA"],
+    desc: "A notes app that works offline and keeps everything in your browser.",
+    url: "https://codecrack-01.github.io/JottedNotes/",
+    github: "https://github.com/codeCrack-01/JottedNotes",
+  },
+  {
+    title: "MakeItDone",
+    subtitle: "Image compression and conversion",
+    size: "small",
+    tags: ["FastAPI", "Docker", "React"],
+    desc: "Compresses and converts images. The server naps, so give it a few minutes to wake up.",
+    url: "https://makeitdone-frontend.onrender.com/",
+    github: "https://github.com/codeCrack-01/makeitdone",
+  },
+  {
+    title: "Formulator",
+    subtitle: "Unit and currency converter for Android",
+    size: "small",
+    tags: ["Kotlin", "Android"],
+    desc: "An Android app for units, currencies and dimensional analysis. Still in progress.",
+    github: "https://github.com/codeCrack-01/formulator_app",
+  },
+  {
+    title: "Email analyzer",
+    subtitle: "Built at the Softec AI Hackathon",
+    size: "small",
+    tags: ["Python", "LangChain", "Streamlit"],
+    desc: "Scores and sorts your email. Built with a team at the Softec AI Hackathon at FAST.",
+    url: "https://softecaihack-3e2pwy7vc4g7k94ehjghsq.streamlit.app/",
   },
 ];
 
 export const research = [
   {
-    title: "Upcoming research paper",
+    title: "A paper in progress",
     supervisor: "Dr. Abdul Ali Bangash",
-    period: "2026 – Present",
-    role: "Research Collaborator",
-    institution: "LUMS",
-    bullets: [
-      "Working under Dr. Abdul Ali Bangash on an upcoming research paper.",
-    ],
+    period: "2026 to now",
+    desc: "I'm working with Dr. Bangash on an upcoming paper. I'll link it here when it's out.",
   },
   {
-    title: "ML Inference Benchmarking Suite",
-    supervisor: "Ahmed Wali (Senior Supervisor)",
-    period: "2025 – Present",
-    role: "Undergraduate Research Collaborator",
-    institution: "LUMS",
-    bullets: [
-      "Contributed to a system predicting model inference performance across diverse target hardware (mobile, server, Jetson Nano, supercomputer) from a single local execution run.",
-      "Engineered a fault-tolerant benchmarking pipeline testing 39 models across ONNX, PyTorch, and TensorFlow Lite, utilizing isolated execution so individual model failures do not abort the global run.",
-      "Designed an extensible folder-structure scaffold allowing modular updates to model configurations without altering core pipeline logic, handling framework-specific preprocessing steps per model.",
-      "Co-produced benchmark comparison visualizations across models and hardware profiles.",
-    ],
-    metric: { value: "39", label: "Models Benchmarked" },
+    title: "Predicting how fast a model will run",
+    supervisor: "Ahmed Wali",
+    period: "2025 to now",
+    desc: "Can you run a model once on your laptop and predict its speed on a phone, a Jetson Nano or a supercomputer? I built the benchmarking pipeline behind that question. It runs 39 models across ONNX, PyTorch and TensorFlow Lite, each one isolated so a crash doesn't take down the whole run.",
   },
 ];
 
 export const experience = [
   {
-    role: "Founder & CEO",
+    role: "Founder",
     platform: "Vergate",
-    period: "Aug 2026 – Present",
-    bullets: [
-      "Founded and leading Vergate, a security, performance & SEO platform for vibecoders — passive security scans in under 5 seconds, Core Web Vitals, SEO & AEO, accessibility audits, stack profiling, and uptime monitoring in one dashboard.",
-      "Shipping MCP integration with 17 tools for AI coding assistants (Claude Code, Cursor, Windsurf) over stdio + HTTP transports, alongside a REST API and CLI for shell and CI/CD workflows.",
-      "Engineering active scanning (SQLi, XSS, open redirects) in isolated ephemeral containers, provider-specific security analysis across 10 integrations (GitHub, Vercel, Supabase, Cloudflare, and more), and a 9-check email deliverability engine.",
-      "Opened early access for the Q3 2026 beta and driving waitlist growth toward launch.",
-    ],
+    period: "Aug 2026 to now",
+    desc: "I started it and I lead it. Beyond the basic scan, I work on active tests for SQL injection, XSS and open redirects that run in throwaway containers, and on checks for services like GitHub, Vercel, Supabase and Cloudflare.",
     links: [{ label: "vergate.dev", url: "https://vergate.dev" }],
   },
   {
-    role: "Backend Engineer",
+    role: "Backend engineer",
     platform: "FlyRank AI",
-    period: "June 2026 – Aug 2026",
-    bullets: [
-      "Contributed to the backend of FlyRank's agentic AI search growth platform, helping brands rank on Google and become the trusted answer across AI engines like ChatGPT and Perplexity.",
-      "Worked on systems behind the content engine, AI visibility (GEO/AEO) tooling, and page-optimization pipelines serving DTC and B2B clients.",
-    ],
+    period: "Jun to Aug 2026",
+    desc: "FlyRank helps brands show up in Google and in AI answers. I worked on the backend for its content engine, AI visibility tools and page optimization.",
     links: [{ label: "flyrank.com", url: "https://flyrank.com" }],
   },
   {
-    role: "Freelance Backend Developer & AI Automation Specialist",
-    platform: "Fiverr & Independent Consulting",
-    period: "June 2026 – Present",
-    bullets: [
-      "Architecting robust, high-throughput APIs using FastAPI and integrating advanced AI automation workflows for global clients.",
-      "Delivering production-grade backend solutions with emphasis on scalability, reliability, and clean architecture.",
-    ],
+    role: "Freelance backend developer",
+    platform: "Fiverr and direct clients",
+    period: "Jun 2026 to now",
+    desc: "I build FastAPI backends and AI automations for clients.",
     links: [
-      { label: "FastAPI Backend Gig", url: "https://www.fiverr.com/s/qDmV7qy" },
-      { label: "AI Automation Gig", url: "https://www.fiverr.com/s/bdVgrYm" },
+      { label: "FastAPI gig", url: "https://www.fiverr.com/s/qDmV7qy" },
+      { label: "Automation gig", url: "https://www.fiverr.com/s/bdVgrYm" },
     ],
   },
 ];
@@ -188,22 +159,22 @@ export const skills = {
     "HTML/CSS/HTMX",
     "Ruby",
   ],
-  "Backend Frameworks": [
+  Backend: [
     "FastAPI",
     "Django",
     "Flask",
     "Ruby on Rails",
     "ASP.NET Core",
-    "Spring Boot (In Progress)",
+    "Spring Boot (learning)",
   ],
-  "Databases & Caching": [
+  Databases: [
     "PostgreSQL",
     "Supabase",
     "SQLite",
     "SQL Server",
     "IndexedDB",
   ],
-  "DevOps & Automation": [
+  "Shipping and automation": [
     "Docker",
     "Linux (Fedora)",
     "Git & GitHub",
@@ -212,7 +183,7 @@ export const skills = {
     "Vercel",
     "n8n",
   ],
-  "ML / Inference": [
+  "Machine learning": [
     "ONNX Runtime",
     "PyTorch",
     "TensorFlow Lite",
@@ -220,7 +191,7 @@ export const skills = {
     "Scikit-Learn",
   ],
   Testing: ["pytest", "JUnit", "Jest"],
-  Specialized: [
+  "Also comfortable with": [
     "TCP/UDP Networking (Java)",
     "Progressive Web Apps",
     "Hardware Interfacing",
@@ -230,26 +201,28 @@ export const skills = {
 };
 
 export const recognition = [
-  "1st Position Overall — NASA Space Apps Competition (Local Region, UMT Lahore)",
-  "IBM Git & GitHub Certification — https://coursera.org/share/9824efc9aeae0a2b044339d5a11722e7",
-  "Packt — Intro to Ruby on Rails — https://www.coursera.org/account/accomplishments/verify/4M3IWFOKQGBU",
-  "Udemy — Java Networking: TCP/UDP client-server applications — https://www.udemy.com/certificate/UC-face6696-f33c-4a72-92d0-239eb723c25d/",
-  "Participated in the National Robotics Engineering Competition (NERC 2026)",
-  "Coursera — Intermediate Backend Development with FastAPI — https://www.coursera.org/account/accomplishments/verify/C9OZOUTYSXHM",
-  `CGPA: ${personal.cgpa}/4.0 @ ${personal.university}`,
+  "First place overall at NASA Space Apps, local region (UMT Lahore)",
+  "Competed in the National Robotics Engineering Competition, NERC 2026",
+];
+
+export const certificates = [
+  { label: "Git and GitHub, IBM", url: "https://coursera.org/share/9824efc9aeae0a2b044339d5a11722e7" },
+  { label: "Intermediate FastAPI, Coursera", url: "https://www.coursera.org/account/accomplishments/verify/C9OZOUTYSXHM" },
+  { label: "Ruby on Rails, Packt", url: "https://www.coursera.org/account/accomplishments/verify/4M3IWFOKQGBU" },
+  { label: "Java networking, Udemy", url: "https://www.udemy.com/certificate/UC-face6696-f33c-4a72-92d0-239eb723c25d/" },
 ];
 
 export const education = [
   {
     institution: "Lahore University of Management Sciences (LUMS)",
     degree: "BS Computer Science",
-    period: "2025 – 2029",
-    detail: `Current CGPA: ${personal.cgpa} / 4.00`,
+    period: "2025 to 2029",
+    detail: `CGPA ${personal.cgpa} out of 4.0`,
   },
   {
     institution: "APS School & College, Rahim Yar Khan",
-    degree: "FSc [Pre-Engineering] & Matriculation",
-    period: "2021 – 2025",
+    degree: "FSc Pre-Engineering and Matriculation",
+    period: "2021 to 2025",
     detail: "",
   },
 ];
@@ -265,16 +238,16 @@ export const researchInterests = [
 
 export const activities = [
   {
-    role: "Assistant Director — Tech & Innovation",
-    org: "LRS",
-    period: "2025 – Present",
-    desc: "Leading the tech side of LRS: building the community portal and tools for members.",
+    role: "Assistant director, Tech & Innovation",
+    platform: "LRS",
+    period: "2025 to now",
+    desc: "I help run the tech side and build the members' portal.",
   },
   {
     role: "HackX member",
-    org: "SPADES",
-    period: "2025 – Present",
-    desc: "Participating in hackathons and rapid prototyping with a small team.",
+    platform: "SPADES",
+    period: "2025 to now",
+    desc: "Hackathons and quick prototypes with a small team.",
   },
 ];
 

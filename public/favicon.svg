@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0D9488"/>
-  <text x="16" y="22" text-anchor="middle" font-family="serif" font-size="20" font-weight="700" fill="#FFFFFF">Z</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#edcf62"/>
+    <g transform="rotate(8 32 34)">
+      <path d="M11 40C5 14 16 3 34 4c18 0 25 13 20 36z" fill="#1d1b1a"/>
+      <path d="M13 27c10 0 19-4 24-9 3 4 8 6 14 7v18c0 11-9 18-19 18S13 54 13 43z" fill="#dda276"/>
+      <path d="M13 41c4 4 8 5 12 4 4-2 10-2 14 0 4 1 8 0 12-4v4c0 12-9 19-19 19S13 57 13 45z" fill="#1d1b1a"/>
+      <path d="M25 50c4 4 10 4 14 0" fill="none" stroke="#f3c9a6" stroke-width="3.2" stroke-linecap="round"/>
+      <g fill="#f7e3d0" stroke="#1d1b1a" stroke-width="3">
+        <rect x="13.5" y="27" width="15.5" height="12" rx="3.5"/>
+        <rect x="35" y="27" width="15.5" height="12" rx="3.5"/>
+        <path d="M29 32h6" fill="none"/>
+      </g>
+      <circle cx="23" cy="32.8" r="3.3" fill="#1d1b1a"/><circle cx="44.5" cy="32.8" r="3.3" fill="#1d1b1a"/>
+    </g>
+  </g>
 </svg>
